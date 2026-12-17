@@ -65,7 +65,7 @@ The role of each module is described in the [software design](REPORT.md#software
 
 Francesco Emanuele Maesano ([ORCID](https://orcid.org/0000-0002-5652-1548)) and Giuseppe Vico ([ORCID](https://orcid.org/0000-0002-2040-0154)), Istituto Nazionale di Geofisica e Vulcanologia, Roma.
 
-To cite the plugin, see [How to cite](REPORT.md#how-to-cite). The use of AI tools in its development is described in the [report](REPORT.md#use-of-ai-tools).
+To cite the plugin, use the DOI [10.5281/zenodo.25338805](https://doi.org/10.5281/zenodo.25338805); the full reference is under [How to cite](REPORT.md#how-to-cite). The use of AI tools in its development is described in the [report](REPORT.md#use-of-ai-tools).
 
 ## License
 

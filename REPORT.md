@@ -10,7 +10,7 @@
 
 **License:** GNU General Public License v3.0 ([LICENSE](LICENSE))  
 **Repository:** <https://github.com/framae80/EPOS-IT_Sismolab3D_LinesManager>  
-**DOI:** <!-- TODO: Zenodo DOI -->
+**DOI:** <https://doi.org/10.5281/zenodo.25338805>
 
 ## Summary
 
@@ -171,7 +171,7 @@ AI coding assistants were used in developing this software. OpenAI Codex was use
 
 ## How to cite
 
-> Maesano, F. E., & Vico, G. (2026). *SismoLab3D Lines Manager: a QGIS plugin for linking seismic line traces to scanned documents* (Version 0.4.0) [Computer software]. Zenodo. <!-- TODO: DOI link -->
+> Maesano, F. E., & Vico, G. (2026). *SismoLab3D Lines Manager: a QGIS plugin for linking seismic line traces to scanned documents* (Version 0.4.0) [Computer software]. Zenodo. <https://doi.org/10.5281/zenodo.25338805>
 
 ## References
 

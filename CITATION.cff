@@ -4,6 +4,7 @@ type: software
 title: "SismoLab3D Lines Manager: a QGIS plugin for linking seismic line traces to scanned documents"
 version: 0.4.0
 date-released: "2026-12-17"
+doi: 10.5281/zenodo.25338805
 license: GPL-3.0-only
 repository-code: "https://github.com/framae80/EPOS-IT_Sismolab3D_LinesManager"
 authors:
