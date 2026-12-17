@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" fill="#1f2933">
+  <title>Structure of SismoLab3D Lines Manager</title>
+  <desc>QGIS loads the plugin through __init__.py, which creates plugin.py. plugin.py coordinates dock_widget.py, settings.py, scans.py and external_table.py. scans.py reads the scan archive and the line layer. external_table.py reads the line layer and the Excel table and writes the shapefile. settings.py stores preferences in the QGIS profile.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3e4c59"/></marker>
+  </defs>
+  <rect width="1000" height="680" fill="#ffffff"/>
+  <rect x="30" y="115" width="940" height="335" rx="8" fill="#f5f7fa" stroke="#9aa5b1"/>
+  <text x="500" y="138" font-weight="bold">Plugin folder: SismoLab3DLinesManager</text>
+
+  <g stroke="#3e4c59" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M160 75V158"/>
+    <path d="M250 195H398"/>
+    <path d="M830 75V158" marker-start="url(#a)"/>
+    <path d="M602 195H738" marker-start="url(#a)"/>
+    <path d="M430 230L225 338"/>
+    <path d="M500 230V338"/>
+    <path d="M570 230L775 338"/>
+    <path d="M740 375H602"/>
+    <g stroke-dasharray="6 4">
+      <path d="M140 410V538" marker-start="url(#a)"/>
+      <path d="M325 540L455 412"/>
+      <path d="M500 540V412"/>
+      <path d="M545 540L765 412"/>
+      <path d="M700 540L815 412"/>
+      <path d="M870 410V538"/>
+    </g>
+  </g>
+
+  <g fill="#ffffff" stroke="#52606d" stroke-width="1.4">
+    <rect x="70" y="25" width="180" height="50" rx="25"/>
+    <rect x="740" y="25" width="180" height="50" rx="25"/>
+  </g>
+  <g fill="#d9e8f6" stroke="#2b6cb0" stroke-width="1.4">
+    <rect x="70" y="160" width="180" height="70" rx="5"/>
+    <rect x="400" y="160" width="200" height="70" rx="5" stroke-width="3"/>
+    <rect x="740" y="160" width="180" height="70" rx="5"/>
+    <rect x="70" y="340" width="180" height="70" rx="5"/>
+    <rect x="400" y="340" width="200" height="70" rx="5"/>
+    <rect x="740" y="340" width="180" height="70" rx="5"/>
+  </g>
+  <g fill="#fdf0d5" stroke="#b7791f" stroke-width="1.4">
+    <rect x="50" y="540" width="170" height="60" rx="5"/>
+    <rect x="235" y="540" width="170" height="60" rx="5"/>
+    <rect x="420" y="540" width="170" height="60" rx="5"/>
+    <rect x="605" y="540" width="170" height="60" rx="5"/>
+    <rect x="790" y="540" width="170" height="60" rx="5"/>
+  </g>
+
+  <g font-weight="bold" font-size="15">
+    <text x="160" y="55">QGIS</text><text x="830" y="55">User</text>
+    <text x="160" y="190">__init__.py</text><text x="500" y="190">plugin.py</text><text x="830" y="190">dock_widget.py</text>
+    <text x="160" y="370">settings.py</text><text x="500" y="370">scans.py</text><text x="830" y="370">external_table.py</text>
+    <text x="135" y="566">QGIS profile</text><text x="320" y="566">Scan archive</text><text x="505" y="566">Line layer</text><text x="690" y="566">Excel table</text><text x="875" y="566">Shapefile</text>
+  </g>
+  <g font-size="13">
+    <text x="160" y="212">entry point</text><text x="500" y="212">coordinates all modules</text><text x="830" y="212">panel, opens scans</text>
+    <text x="160" y="392">user preferences</text><text x="500" y="392">scan index and report</text><text x="830" y="392">table match, export</text>
+    <text x="135" y="586">saved preferences</text><text x="320" y="586">PDF, TIFF, JPEG</text><text x="505" y="586">traces with barcodes</text><text x="690" y="586">scan inventory</text><text x="875" y="586">exported lines</text>
+  </g>
+  <g font-size="13" fill="#3e4c59">
+    <text x="170" y="100" text-anchor="start">reads metadata.txt, loads plugin</text>
+    <text x="325" y="185">creates</text>
+    <text x="670" y="185">requests, results</text>
+    <text x="671" y="365">barcode matching</text>
+  </g>
+  <g font-size="13" text-anchor="start">
+    <path d="M250 645H300" stroke="#3e4c59" stroke-width="1.6" marker-end="url(#a)"/><text x="310" y="650">calls and interaction</text>
+    <path d="M530 645H580" stroke="#3e4c59" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/><text x="590" y="650">data read or written</text>
+  </g>
+</svg>

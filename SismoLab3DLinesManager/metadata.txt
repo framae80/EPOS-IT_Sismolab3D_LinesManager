@@ -1,0 +1,13 @@
+[general]
+name=SismoLab3D Lines Manager
+qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
+description=Match selected seismic lines with local scan files by barcode.
+version=0.4.0
+author=Francesco Emanuele Maesano, Giuseppe Vico
+email=
+about=Dock for checking whether selected seismic lines have scanned files available in a local repository, and for exporting the lines marked as scanned in an external Excel table as a shapefile.
+category=Database
+hasProcessingProvider=no
+experimental=yes
+deprecated=no
