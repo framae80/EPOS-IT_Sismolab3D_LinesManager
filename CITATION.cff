@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata in this file.
+type: software
+title: "SismoLab3D Lines Manager: a QGIS plugin for linking seismic line traces to scanned documents"
+version: 0.4.0
+date-released: "2026-12-17"
+license: GPL-3.0-only
+repository-code: "https://github.com/framae80/EPOS-IT_Sismolab3D_LinesManager"
+authors:
+  - family-names: Maesano
+    given-names: Francesco Emanuele
+    affiliation: Istituto Nazionale di Geofisica e Vulcanologia
+    orcid: "https://orcid.org/0000-0002-5652-1548"
+  - family-names: Vico
+    given-names: Giuseppe
+    affiliation: Istituto Nazionale di Geofisica e Vulcanologia
+    orcid: "https://orcid.org/0000-0002-2040-0154"
+abstract: >-
+  SismoLab3D Lines Manager is a QGIS plugin for managing archives of scanned
+  seismic lines. Using the barcode of each line as the key, it finds and opens
+  the scans of the lines selected on the map, selects the lines marked as
+  scanned in an Excel table, and exports them as a shapefile.
+keywords:
+  - QGIS plugin
+  - seismic reflection
+  - legacy data
+  - scanned documents
+  - barcode
+  - data inventory
+  - PyQGIS
