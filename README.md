@@ -1,113 +1,72 @@
 # SismoLab3D Lines Manager
 
-Plugin QGIS per verificare se le linee sismiche selezionate in un layer vettoriale hanno una scansione disponibile in un archivio locale, usando il barcode come chiave di confronto.
+A QGIS plugin that links seismic line traces to their scanned documents, using the barcode of each line as the key.
 
-## Stato attuale
+- **Find scans on disk:** select lines on the map, see which ones have a scan in a local folder, and open the files.
+- **Use an Excel inventory:** select the lines that a table marks as scanned, and export them as a shapefile.
 
-La v0.4.0 del plugin fa queste cose:
+The plugin does not modify the line layer's data, the scan archive or the Excel table. The interface is in Italian.
 
-- apre un dock laterale in QGIS;
-- permette di scegliere il layer delle tracce sismiche;
-- permette di scegliere il campo barcode e, opzionalmente, il campo nome linea;
-- permette di selezionare la cartella root delle scansioni;
-- indicizza ricorsivamente le scansioni con estensioni `.pdf`, `.tif`, `.tiff`, `.jpg`, `.jpeg`;
-- confronta i barcode delle feature selezionate con i nomi file delle scansioni;
-- mostra un report con stato della linea e pulsanti per aprire i file trovati;
-- gestisce barcode mancanti, scansioni assenti e casi con file multipli per lo stesso barcode;
-- carica una tabella Excel esterna, seleziona le linee marcate come scansionate e le esporta in shapefile.
+**Version:** 0.4.0 (experimental) | **License:** [GPL v3](LICENSE) | **Full documentation:** [technical report](REPORT.md)
 
-Il plugin non modifica shapefile, layer o archivio scansioni. Salva solo le preferenze locali tramite `QgsSettings`.
+![Diagram of the plugin files and the data they read and write](figures/architecture.svg)
 
-## Struttura del progetto
+## Requirements
 
-Cartella principale del plugin:
+- QGIS 3.34 or later, including QGIS 4. Version 0.4.0 was checked on Windows with QGIS 3.40, 3.44 and 4.4.
+- A vector layer of line traces with a barcode field.
+- Scans named after the barcode, for example `ABC123.pdf`. Recognised formats are PDF, TIFF and JPEG.
+- Optionally, an Excel table with a barcode column and a column that marks the scanned lines.
 
-- `SismoLab3DLinesManager/__init__.py`: entrypoint QGIS con `classFactory`.
-- `SismoLab3DLinesManager/metadata.txt`: metadati del plugin.
-- `SismoLab3DLinesManager/plugin.py`: wiring principale del plugin, lifecycle QGIS, refresh layer e report.
-- `SismoLab3DLinesManager/dock_widget.py`: interfaccia del dock.
-- `SismoLab3DLinesManager/scans.py`: indicizzazione scansioni e costruzione del report.
-- `SismoLab3DLinesManager/external_table.py`: lettura della tabella Excel, confronto con il layer ed esportazione shapefile.
-- `SismoLab3DLinesManager/settings.py`: persistenza delle impostazioni locali.
-- `sync_to_qgis_profile.ps1`: script per copiare il plugin nella cartella operativa di QGIS.
+No additional Python packages are needed.
 
-## Come usarlo in QGIS
+## Installation
 
-1. Caricare in QGIS il layer vettoriale con le tracce sismiche.
-2. Aprire il plugin `SismoLab3D Lines Manager`.
-3. Scegliere il layer corretto.
-4. Scegliere il campo barcode.
-5. Scegliere, se utile, il campo nome linea.
-6. Impostare la root delle scansioni.
-7. Selezionare una o piu linee nel layer.
-8. Leggere il report nel dock e usare `Apri` per visualizzare i file trovati.
+1. Download this repository (**Code > Download ZIP**) and extract it.
+2. Copy the `SismoLab3DLinesManager` folder into the plugin folder of your QGIS profile. On Windows, the default is:
 
-Il report si aggiorna quando cambia la selezione. Il pulsante `Aggiorna` forza la ricostruzione dell'indice delle scansioni.
+   ```text
+   %APPDATA%\QGIS\QGIS3\profiles\default\python\plugins\
+   ```
 
-## Tabella esterna (Excel)
+   For QGIS 4, replace `QGIS3` with `QGIS4`.
+3. Restart QGIS and enable **SismoLab3D Lines Manager** in **Plugins > Manage and Install Plugins**. You may need to enable **Show also experimental plugins** in the settings.
 
-1. Nel riquadro `Tabella esterna` premere `Carica...` e scegliere il file (`.xlsx`, `.xlsm`, `.xls`). La prima riga deve contenere i nomi delle colonne.
-2. Scegliere il foglio e la colonna barcode della tabella (proposta in automatico se si chiama `Barcode`). Nel layer si usa sempre il `Campo barcode` scelto in alto.
-   Se un barcode e ripetuto nel layer vengono selezionate tutte le sue linee. Le righe scansionate il cui barcode non esiste nel layer sono elencate per numero di riga Excel.
-3. Scegliere il campo che indica se la linea e stata scansionata e il valore che vale come vero (predefinito `ok`).
-4. `Seleziona scansionate` seleziona nel layer tutte le linee scansionate secondo la tabella.
-5. `Esporta shapefile...` salva le linee attualmente selezionate che risultano scansionate; quelle selezionate ma non scansionate sono escluse.
+## Quick start
 
-Il confronto ignora maiuscole e spazi esterni, e tratta numeri e testo allo stesso modo (`123` = `123.0`). Gli zeri iniziali contano: `00123` e `123` sono diversi. Se un barcode compare in piu righe, basta una riga con il valore vero. Il file Excel viene riletto a ogni operazione.
+**Find scans on disk**
 
-## Logica di matching
+1. Open the panel and choose the line layer (`Layer tracce`) and its barcode field (`Campo barcode`).
+2. Choose the scan folder (`Root scansioni`). Subfolders are included.
+3. Select lines on the map. The panel lists the result for each line, with an `Apri` (open) button for each file found.
 
-- Il barcode viene normalizzato con `strip()` e confronto case-insensitive; i valori NULL contano come barcode mancante e i numeri interi salvati come decimali (`123.0`) valgono `123`.
-- Il file viene considerato compatibile se il nome file senza estensione coincide con il barcode.
-- La ricerca e ricorsiva sotto la cartella root.
-- Se esistono piu file con lo stesso basename, il plugin li mostra tutti.
+Press `Aggiorna` (refresh) after adding or removing scans.
 
-Esempio:
+**Use an Excel inventory**
 
-- barcode nel layer: `ABC123`
-- file validi: `ABC123.pdf`, `abc123.tif`, `ABC123.jpg`
+1. Under `Tabella esterna` (external table), press `Carica...` (load) and choose the file.
+2. Choose the sheet, the barcode column, the column that marks scanned lines and the value that means "scanned" (`ok` by default).
+3. Press `Seleziona scansionate` (select scanned) to select the matching lines.
+4. Press `Esporta shapefile...` (export shapefile) to save the selected lines that are marked as scanned.
 
-## Sincronizzazione verso il profilo QGIS
+Matching ignores letter case and surrounding spaces, but leading zeros count: `00123` and `123` are different. See the [report](REPORT.md#matching-rules) for the full rules and the [known limitations](REPORT.md#known-limitations).
 
-Lo script:
+## Development
 
-- `sync_to_qgis_profile.ps1`
+| Path | Content |
+|---|---|
+| `SismoLab3DLinesManager/` | The plugin; `plugin.py` is the main module |
+| `REPORT.md`, `figures/` | Technical report and its figure |
+| `sync_to_qgis_profile.ps1` | Replaces the plugin in the default QGIS 3 profile on Windows with the version in this folder |
 
-copia il contenuto di `SismoLab3DLinesManager/` in:
+The role of each module is described in the [software design](REPORT.md#software-design) section of the report. There is no automated test suite yet.
 
-- `%APPDATA%\QGIS\QGIS3\profiles\default\python\plugins\SismoLab3DLinesManager`
+## Authors and citation
 
-Per sincronizzare una nuova modifica basta rieseguire lo script. Se PowerShell blocca l'esecuzione script, usare il bypass solo per quella chiamata.
+Francesco Emanuele Maesano ([ORCID](https://orcid.org/0000-0002-5652-1548)) and Giuseppe Vico ([ORCID](https://orcid.org/0000-0002-2040-0154)), Istituto Nazionale di Geofisica e Vulcanologia, Roma.
 
-## Assunzioni correnti
+To cite the plugin, see [How to cite](REPORT.md#how-to-cite). The use of AI tools in its development is described in the [report](REPORT.md#use-of-ai-tools).
 
-- QGIS target: da `3.34` a `4.x`
-- uso principale su Windows;
-- barcode presente in un campo configurabile del layer;
-- archivio scansioni locale e read-only;
-- nessun database interno persistente nella v1 oltre alle impostazioni QGIS.
+## License
 
-## Limiti attuali
-
-- non esiste ancora un database SQLite o un catalogo persistente delle scansioni;
-- non c'e ancora una funzione di esportazione report;
-- non c'e ancora un filtro avanzato per tipo linea, campagna o altri attributi;
-- non e stata ancora aggiunta una suite di test automatizzati;
-- la UI e costruita in Python puro, non con `.ui` Qt Designer.
-
-## Possibili sviluppi futuri
-
-- aggiungere esportazione CSV o Excel del report;
-- aggiungere anteprima metadati file o percorso completo copiabile;
-- aggiungere supporto a piu regole di matching oltre al basename uguale al barcode;
-- aggiungere un catalogo persistente SQLite per accelerare archivi grandi;
-- aggiungere azioni batch su selezioni multiple;
-- aggiungere test automatici con ambiente QGIS/PyQGIS dedicato.
-
-## Note per chi ci lavorera dopo
-
-- Il punto di ingresso principale e `SismoLab3DLinesManager/plugin.py`.
-- La logica di dominio e concentrata in `SismoLab3DLinesManager/scans.py`.
-- Se si cambia il comportamento del dock, la maggior parte delle modifiche passa da `SismoLab3DLinesManager/dock_widget.py`.
-- Se si aggiungono nuove preferenze persistenti, conviene estendere `SismoLab3DLinesManager/settings.py`.
-- Dopo ogni modifica, sincronizzare di nuovo il plugin nel profilo QGIS con `sync_to_qgis_profile.ps1`.
+Copyright (C) 2026 Francesco Emanuele Maesano and Giuseppe Vico. Distributed under the [GNU General Public License v3.0](LICENSE), without any warranty.
